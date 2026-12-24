@@ -3054,7 +3054,12 @@
                     menu={Boolean($$slots.headerMenu)}
                     on:click={(event) => handleHeaderClick(event, header)}
                   >
-                    <slot name="cellHeader" {header}>{header.value}</slot>
+                    <slot name="cellHeader" {header}
+                      >{#if isResizable(header, resizable)}<span
+                          class:bx--table-resize__name={true}
+                          >{header.value}</span
+                        >{:else}{header.value}{/if}</slot
+                    >
                     <slot name="headerMenu" slot="menu" {header} />
                     <svelte:fragment slot="decorator">
                       <slot name="headerDecorator" {header} />
@@ -3081,7 +3086,12 @@
                     menu={Boolean($$slots.headerMenu)}
                     on:click={(event) => handleHeaderClick(event, header)}
                   >
-                    <slot name="cellHeader" {header}>{header.value}</slot>
+                    <slot name="cellHeader" {header}
+                      >{#if isResizable(header, resizable)}<span
+                          class:bx--table-resize__name={true}
+                          >{header.value}</span
+                        >{:else}{header.value}{/if}</slot
+                    >
                     <slot name="headerMenu" slot="menu" {header} />
                   </TableHeader>
                 {/if}
